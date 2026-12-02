@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Algo A1 — Multi-Market TradingView Indicator</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #131a2a;
+      --border: #1f293d;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.5px;
+    }
+    .brand span { color: var(--accent); }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #0b0f19;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: #fff; }
+    .hero {
+      text-align: center;
+      padding: 72px 0 56px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      color: #fff;
+    }
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+    .cta-group {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    section { padding: 48px 0; }
+    .section-title {
+      font-size: 1.6rem;
+      margin-bottom: 24px;
+      color: #fff;
+      text-align: center;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+    }
+    .card h3 {
+      color: #fff;
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+    }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    .markets {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .market-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 500;
+      color: #fff;
+    }
+    .channels {
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 24px;
+    }
+    .channels p {
+      color: var(--muted);
+      max-width: 560px;
+      margin: 10px auto 24px;
+    }
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      margin-top: 40px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .disclaimer {
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid var(--accent);
+      padding: 16px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">ALGO <span>A1</span></div>
+      <a href="#connect" class="btn">Get Access</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge">TradingView Pine Script Software</div>
+      <h1>Precision Chart Analysis Across Stocks &amp; Global Markets</h1>
+      <p>
+        A custom-coded TradingView technical indicator engineered to highlight market structure, trend momentum, and key price levels—built for self-directed traders across any timeframe.
+      </p>
+      <div class="cta-group">
+        <a href="#features" class="btn">Explore Features</a>
+        <a href="#connect" class="btn btn-outline">Watch Updates</a>
+      </div>
+    </section>
+
+    <section id="markets">
+      <h2 class="section-title">Compatible With Any TradingView Market</h2>
+      <div class="markets">
+        <div class="market-pill">Stocks &amp; Equities</div>
+        <div class="market-pill">Indices</div>
+        <div class="market-pill">Forex</div>
+        <div class="market-pill">Commodities</div>
+        <div class="market-pill">Crypto</div>
+        <div class="market-pill">Futures</div>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2 class="section-title">Core Indicator Capabilities</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Non-Repainting Logic</h3>
+          <p>All visual plots and candle-close conditions lock in strictly upon bar close so historical chart reviews match live market behavior.</p>
+        </div>
+        <div class="card">
+          <h3>Multi-Timeframe Clarity</h3>
+          <p>Works seamlessly across intraday scalping charts, swing trading timeframes, and higher-timeframe positional setups.</p>
+        </div>
+        <div class="card">
+          <h3>Custom TradingView Alerts</h3>
+          <p>Configure native TradingView alerts for chart conditions so you never have to stare at screens all day.</p>
+        </div>
+        <div class="card">
+          <h3>Clean Visual Interface</h3>
+          <p>Minimalist on-chart overlays and customizable parameters designed to keep price action clear and clutter-free.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="connect">
+      <div class="channels">
+        <h2>Software Updates &amp; Walkthroughs</h2>
+        <p>
+          Follow our official channels for indicator release notes, setup tutorials, and live chart walkthroughs.
+        </p>
+        <div class="social-links">
+          <a href="#" class="btn btn-outline">Telegram</a>
+          <a href="#" class="btn btn-outline">YouTube</a>
+          <a href="#" class="btn btn-outline">Instagram</a>
+          <a href="#" class="btn btn-outline">WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="disclaimer">
+        <strong>Software &amp; Risk Disclaimer:</strong> Algo A1 provides technical analysis software tools for TradingView only. We do not provide investment advice, financial advisory services, trade signals, or account management services. Trading in stocks and financial markets involves substantial risk of loss. Past indicator performance or historical chart behavior does not guarantee future results. Users are solely responsible for their own trading decisions.
+      </div>
+      <p>&copy; 2026 Algo A1 Software. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
